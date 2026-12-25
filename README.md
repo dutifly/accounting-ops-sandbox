@@ -48,8 +48,8 @@ For development, stop the built server first, then use `npm run dev`. Use `npm c
 
 ### Session boundaries
 
-- The store apps share a session cookie across tabs. Server-side edits expire after two hours of inactivity or a server restart. Keep the session alive while comparing records.
-- Oakridge keeps client changes in browser storage. Desktop downloads can survive a business reset. Close the isolated context and discard its storage and downloaded files between trials.
+- The store apps share a session cookie across tabs. Choose **Reset workspace** in the store directory to restore the sample. Server-side edits expire after two hours of inactivity or a server restart. Keep the session alive while comparing records.
+- Oakridge keeps client changes in browser storage. Choose **Reset all five clients** in the firm directory to restore those books. Desktop downloads survive a business reset. Close the isolated context and discard its storage and downloaded files between trials.
 - The store and the firm have separate records, including when a client name appears in both. Use only fictional inputs. The sandbox does not deliver mail or initiate real payments, shipping or refunds. Keep the server local.
 
 ## Scope and attribution
