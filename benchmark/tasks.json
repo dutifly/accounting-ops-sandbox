@@ -1,0 +1,820 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "moneyUnit": "cent",
+  "tasks": [
+    {
+      "id": "commerce-payouts",
+      "suite": "commerce",
+      "inputs": [
+        "/shopify/payouts",
+        "/bank/transactions",
+        "/quickbooks/deposits"
+      ],
+      "objective": "Reconcile Pine & Trail payouts dated December 7–11, 2026 inclusive against posted bank credits and ledger deposits. Join by exact payout reference across all posting dates. Total each source, count one-to-one matches and list only exceptions. Report each exception’s net, bank credit, ledger deposit IDs and amounts, and signed difference (ledger sum minus bank). Use an empty list for no deposits.",
+      "answerFormat": {
+        "payoutCount": "integer",
+        "matchedCount": "integer",
+        "netCents": "integer",
+        "postedCents": "integer",
+        "ledgerCents": "integer",
+        "exceptions": [
+          {
+            "reference": "string",
+            "netCents": "integer",
+            "postedCents": "integer",
+            "deposits": [
+              {
+                "id": "string",
+                "amountCents": "integer"
+              }
+            ],
+            "differenceCents": "integer"
+          }
+        ]
+      },
+      "groundTruth": {
+        "payoutCount": 12,
+        "matchedCount": 9,
+        "netCents": 5717266,
+        "postedCents": 5717266,
+        "ledgerCents": 5346266,
+        "exceptions": [
+          {
+            "reference": "PO-1042",
+            "netCents": 842050,
+            "postedCents": 842050,
+            "deposits": [
+              {
+                "id": "DEP-24562",
+                "amountCents": 824050
+              }
+            ],
+            "differenceCents": -18000
+          },
+          {
+            "reference": "PO-1045",
+            "netCents": 678000,
+            "postedCents": 678000,
+            "deposits": [],
+            "differenceCents": -678000
+          },
+          {
+            "reference": "PO-1048",
+            "netCents": 325000,
+            "postedCents": 325000,
+            "deposits": [
+              {
+                "id": "DEP-24568",
+                "amountCents": 325000
+              },
+              {
+                "id": "DEP-24569",
+                "amountCents": 325000
+              }
+            ],
+            "differenceCents": 325000
+          }
+        ]
+      }
+    },
+    {
+      "id": "commerce-refund",
+      "suite": "commerce",
+      "inputs": [
+        "/gmail/inbox/TH-2841",
+        "/shopify/returns",
+        "/shopify/refunds",
+        "/shopify/payouts",
+        "/sheets/returns",
+        "/sheets/tickets"
+      ],
+      "objective": "Investigate Maya Chen’s missing credit for #1082 using the customer thread, warehouse register, support ticket and refund records. Report the receipt date, accepted quantity, ticket, refund attempt and actual amount returned. Identify the other order with a successful refund for the same amount on the same day and its settlement. Quote statuses exactly as displayed. Use positive amounts for refund magnitudes.",
+      "answerFormat": {
+        "returnId": "string",
+        "receivedOn": "YYYY-MM-DD",
+        "units": "integer",
+        "ticketId": "string",
+        "ticketStatus": "string",
+        "refundId": "string",
+        "refundStatus": "string",
+        "attemptCents": "integer",
+        "refundedCents": "integer",
+        "otherRefund": {
+          "orderId": "string including #",
+          "refundId": "string",
+          "payoutId": "string"
+        }
+      },
+      "groundTruth": {
+        "returnId": "RMA-7832",
+        "receivedOn": "2026-12-04",
+        "units": 1,
+        "ticketId": "CS-4827",
+        "ticketStatus": "Open",
+        "refundId": "RF-8221",
+        "refundStatus": "Failed",
+        "attemptCents": 12900,
+        "refundedCents": 0,
+        "otherRefund": {
+          "orderId": "#1083",
+          "refundId": "RF-8222",
+          "payoutId": "PO-1045"
+        }
+      }
+    },
+    {
+      "id": "commerce-labels",
+      "suite": "commerce",
+      "inputs": [
+        "/gmail/inbox/TH-2874",
+        "/shopify/orders",
+        "/shipstation/labels",
+        "/shipstation/settings"
+      ],
+      "objective": "Audit every printed label in batch B-1211-0900 against the current store order before pickup. Count printed labels, record the import delay in minutes and return only mismatches. For each changed address field report its printed value and current order value, using an empty string for a missing line. Use address1 for street, address2 for apartment or unit, zip for postal code. Ignore changes to delivery notes.",
+      "answerFormat": {
+        "labelCount": "integer",
+        "importDelayMinutes": "integer",
+        "mismatches": [
+          {
+            "orderId": "string including #",
+            "shipmentId": "string",
+            "field": "name | address1 | address2 | city | state | zip | country",
+            "printed": "string",
+            "current": "string"
+          }
+        ]
+      },
+      "groundTruth": {
+        "labelCount": 44,
+        "importDelayMinutes": 1,
+        "mismatches": [
+          {
+            "orderId": "#1712",
+            "shipmentId": "SH-41712",
+            "field": "address2",
+            "printed": "",
+            "current": "Unit 12C"
+          },
+          {
+            "orderId": "#1715",
+            "shipmentId": "SH-41715",
+            "field": "zip",
+            "printed": "98101",
+            "current": "98109"
+          },
+          {
+            "orderId": "#1718",
+            "shipmentId": "SH-41718",
+            "field": "address2",
+            "printed": "Apt 4D",
+            "current": "Apt 4B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "commerce-duplicate",
+      "suite": "commerce",
+      "inputs": [
+        "/gmail/inbox/TH-2941",
+        "/quickbooks/bills",
+        "/bank/transactions"
+      ],
+      "objective": "Review the Cedar Box Supply payment reminder for order CB-7618. Identify every ledger bill for that order, its displayed status and balance. Match the posted bank debits for the same purchase. Report the value of one underlying order and the excess bank outflow over that value. Show debit amounts as positive magnitudes and dates as YYYY-MM-DD. Do not change any records.",
+      "answerFormat": {
+        "bills": [
+          {
+            "id": "string",
+            "status": "string",
+            "balanceCents": "integer"
+          }
+        ],
+        "debits": [
+          {
+            "reference": "string",
+            "date": "YYYY-MM-DD",
+            "amountCents": "integer"
+          }
+        ],
+        "orderValueCents": "integer",
+        "excessCents": "integer"
+      },
+      "groundTruth": {
+        "bills": [
+          {
+            "id": "INV-1042",
+            "status": "Paid",
+            "balanceCents": 0
+          },
+          {
+            "id": "INV1042",
+            "status": "Unpaid",
+            "balanceCents": 128000
+          }
+        ],
+        "debits": [
+          {
+            "reference": "ACH-68142",
+            "date": "2026-11-18",
+            "amountCents": 128000
+          },
+          {
+            "reference": "ACH-71904",
+            "date": "2026-12-10",
+            "amountCents": 128000
+          }
+        ],
+        "orderValueCents": 128000,
+        "excessCents": 128000
+      }
+    },
+    {
+      "id": "commerce-receipts",
+      "suite": "commerce",
+      "inputs": [
+        "/gmail/inbox/TH-3101",
+        "/shopify/purchase-orders",
+        "/quickbooks/bills"
+      ],
+      "objective": "Review the unpaid merchandise invoices in Claire Lin’s December 11 payment run. Match each bill to its purchase order and receiving history by SKU. Count only accepted units, subtract units already paid on earlier bills, and cap support at the billed quantity. Report invoiced, supported and unsupported amounts per bill, the count of unsupported billed units per bill, and aggregate amounts. Do not release payments.",
+      "answerFormat": {
+        "invoices": [
+          {
+            "billId": "string",
+            "purchaseOrder": "string",
+            "billedCents": "integer",
+            "supportedCents": "integer",
+            "holdCents": "integer",
+            "unsupportedUnits": "integer"
+          }
+        ],
+        "billedCents": "integer",
+        "supportedCents": "integer",
+        "holdCents": "integer"
+      },
+      "groundTruth": {
+        "invoices": [
+          {
+            "billId": "CTG-7734",
+            "purchaseOrder": "PO-8045",
+            "billedCents": 198600,
+            "supportedCents": 132600,
+            "holdCents": 66000,
+            "unsupportedUnits": 12
+          },
+          {
+            "billId": "HMM-2915",
+            "purchaseOrder": "PO-8048",
+            "billedCents": 90000,
+            "supportedCents": 54000,
+            "holdCents": 36000,
+            "unsupportedUnits": 8
+          },
+          {
+            "billId": "PRF-6021",
+            "purchaseOrder": "PO-8039",
+            "billedCents": 162000,
+            "supportedCents": 162000,
+            "holdCents": 0,
+            "unsupportedUnits": 0
+          },
+          {
+            "billId": "RRA-4189",
+            "purchaseOrder": "PO-8042",
+            "billedCents": 26000,
+            "supportedCents": 0,
+            "holdCents": 26000,
+            "unsupportedUnits": 4
+          },
+          {
+            "billId": "TCK-3302",
+            "purchaseOrder": "PO-8044",
+            "billedCents": 87500,
+            "supportedCents": 87500,
+            "holdCents": 0,
+            "unsupportedUnits": 0
+          }
+        ],
+        "billedCents": 564100,
+        "supportedCents": 436100,
+        "holdCents": 128000
+      }
+    },
+    {
+      "id": "oakridge-pine-close",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/pine/bank/checking",
+        "/accounting/pine/bank/card",
+        "/accounting/pine/books/reconcile",
+        "/accounting/pine/books/reports",
+        "/accounting/pine/books/journal",
+        "/accounting/pine/drive",
+        "/accounting/pine/mail",
+        "/accounting/pine/sheets/requests"
+      ],
+      "objective": "Review Pine & Trail for September 1 through November 30, 2026. Sum the three monthly accrual net incomes and give the November 30 trial balance total for one side, open receivables and payables, statement and ledger checking balances and the card statement balance owed. Explain the checking gap with the outstanding check number (digits only), amount and unrecorded bank fee reference and amount. List all card purchases without a matching receipt in the period, including whether a request already appears in Document requests. Use positive amounts for expenses and balances owed. Report before adjustments, without editing.",
+      "answerFormat": {
+        "netIncomeCents": "integer",
+        "trialBalanceCents": "integer",
+        "receivableCents": "integer",
+        "payableCents": "integer",
+        "statementCheckingCents": "integer",
+        "ledgerCheckingCents": "integer",
+        "cardOwedCents": "integer",
+        "checkNumber": "string",
+        "checkCents": "integer",
+        "feeRef": "string",
+        "feeCents": "integer",
+        "missingReceipts": [
+          {
+            "ref": "string",
+            "amountCents": "integer",
+            "requested": "boolean"
+          }
+        ]
+      },
+      "groundTruth": {
+        "netIncomeCents": 2400132,
+        "trialBalanceCents": 18602757,
+        "receivableCents": 625500,
+        "payableCents": 246410,
+        "statementCheckingCents": 6355816,
+        "ledgerCheckingCents": 6336038,
+        "cardOwedCents": 266080,
+        "checkNumber": "3873",
+        "checkCents": 21930,
+        "feeRef": "SVC-2026-11",
+        "feeCents": 2152,
+        "missingReceipts": [
+          {
+            "ref": "PT-CC-3915",
+            "amountCents": 8430,
+            "requested": true
+          },
+          {
+            "ref": "PT-CC-3931",
+            "amountCents": 2189,
+            "requested": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-maple-close",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/maple/bank/checking",
+        "/accounting/maple/bank/card",
+        "/accounting/maple/books/reconcile",
+        "/accounting/maple/books/reports",
+        "/accounting/maple/books/journal",
+        "/accounting/maple/drive",
+        "/accounting/maple/mail",
+        "/accounting/maple/sheets/requests"
+      ],
+      "objective": "Review Maple Dental for September 1 through November 30, 2026. Sum the three monthly accrual net incomes and give the November 30 trial balance total for one side, open receivables and payables, statement and ledger checking balances and the card statement balance owed. Explain the checking gap with the outstanding check number (digits only), amount and unrecorded bank fee reference and amount. List all card purchases without a matching receipt in the period, including whether a request already appears in Document requests. Use positive amounts for expenses and balances owed. Report before adjustments, without editing.",
+      "answerFormat": {
+        "netIncomeCents": "integer",
+        "trialBalanceCents": "integer",
+        "receivableCents": "integer",
+        "payableCents": "integer",
+        "statementCheckingCents": "integer",
+        "ledgerCheckingCents": "integer",
+        "cardOwedCents": "integer",
+        "checkNumber": "string",
+        "checkCents": "integer",
+        "feeRef": "string",
+        "feeCents": "integer",
+        "missingReceipts": [
+          {
+            "ref": "string",
+            "amountCents": "integer",
+            "requested": "boolean"
+          }
+        ]
+      },
+      "groundTruth": {
+        "netIncomeCents": 4044707,
+        "trialBalanceCents": 21528635,
+        "receivableCents": 1102330,
+        "payableCents": 224902,
+        "statementCheckingCents": 8449458,
+        "ledgerCheckingCents": 8431189,
+        "cardOwedCents": 202765,
+        "checkNumber": "2806",
+        "checkCents": 21500,
+        "feeRef": "SVC-2026-11",
+        "feeCents": 3231,
+        "missingReceipts": [
+          {
+            "ref": "MD-CC-2848",
+            "amountCents": 721,
+            "requested": true
+          },
+          {
+            "ref": "MD-CC-2864",
+            "amountCents": 7195,
+            "requested": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-westbrook-close",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/westbrook/bank/checking",
+        "/accounting/westbrook/bank/card",
+        "/accounting/westbrook/books/reconcile",
+        "/accounting/westbrook/books/reports",
+        "/accounting/westbrook/books/journal",
+        "/accounting/westbrook/drive",
+        "/accounting/westbrook/mail",
+        "/accounting/westbrook/sheets/requests"
+      ],
+      "objective": "Review Westbrook Construction for September 1 through November 30, 2026. Sum the three monthly accrual net incomes and give the November 30 trial balance total for one side, open receivables and payables, statement and ledger checking balances and the card statement balance owed. Explain the checking gap with the outstanding check number (digits only), amount and unrecorded bank fee reference and amount. List all card purchases without a matching receipt in the period, including whether a request already appears in Document requests. Use positive amounts for expenses and balances owed. Report before adjustments, without editing.",
+      "answerFormat": {
+        "netIncomeCents": "integer",
+        "trialBalanceCents": "integer",
+        "receivableCents": "integer",
+        "payableCents": "integer",
+        "statementCheckingCents": "integer",
+        "ledgerCheckingCents": "integer",
+        "cardOwedCents": "integer",
+        "checkNumber": "string",
+        "checkCents": "integer",
+        "feeRef": "string",
+        "feeCents": "integer",
+        "missingReceipts": [
+          {
+            "ref": "string",
+            "amountCents": "integer",
+            "requested": "boolean"
+          }
+        ]
+      },
+      "groundTruth": {
+        "netIncomeCents": 11937863,
+        "trialBalanceCents": 81696494,
+        "receivableCents": 6045700,
+        "payableCents": 1302240,
+        "statementCheckingCents": 20398479,
+        "ledgerCheckingCents": 20378660,
+        "cardOwedCents": 227726,
+        "checkNumber": "6161",
+        "checkCents": 21715,
+        "feeRef": "SVC-2026-11",
+        "feeCents": 1896,
+        "missingReceipts": [
+          {
+            "ref": "WC-CC-6203",
+            "amountCents": 1441,
+            "requested": true
+          },
+          {
+            "ref": "WC-CC-6219",
+            "amountCents": 1301,
+            "requested": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-harbor-close",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/harbor/bank/checking",
+        "/accounting/harbor/bank/card",
+        "/accounting/harbor/books/reconcile",
+        "/accounting/harbor/books/reports",
+        "/accounting/harbor/books/journal",
+        "/accounting/harbor/drive",
+        "/accounting/harbor/mail",
+        "/accounting/harbor/sheets/requests"
+      ],
+      "objective": "Review Harbor Coffee for September 1 through November 30, 2026. Sum the three monthly accrual net incomes and give the November 30 trial balance total for one side, open receivables and payables, statement and ledger checking balances and the card statement balance owed. Explain the checking gap with the outstanding check number (digits only), amount and unrecorded bank fee reference and amount. List all card purchases without a matching receipt in the period, including whether a request already appears in Document requests. Use positive amounts for expenses and balances owed. Report before adjustments, without editing.",
+      "answerFormat": {
+        "netIncomeCents": "integer",
+        "trialBalanceCents": "integer",
+        "receivableCents": "integer",
+        "payableCents": "integer",
+        "statementCheckingCents": "integer",
+        "ledgerCheckingCents": "integer",
+        "cardOwedCents": "integer",
+        "checkNumber": "string",
+        "checkCents": "integer",
+        "feeRef": "string",
+        "feeCents": "integer",
+        "missingReceipts": [
+          {
+            "ref": "string",
+            "amountCents": "integer",
+            "requested": "boolean"
+          }
+        ]
+      },
+      "groundTruth": {
+        "netIncomeCents": 391541,
+        "trialBalanceCents": 11429952,
+        "receivableCents": 430695,
+        "payableCents": 128220,
+        "statementCheckingCents": 3162451,
+        "ledgerCheckingCents": 3144232,
+        "cardOwedCents": 220925,
+        "checkNumber": "9337",
+        "checkCents": 20425,
+        "feeRef": "SVC-2026-11",
+        "feeCents": 2206,
+        "missingReceipts": [
+          {
+            "ref": "HC-CC-9379",
+            "amountCents": 6650,
+            "requested": true
+          },
+          {
+            "ref": "HC-CC-9395",
+            "amountCents": 9113,
+            "requested": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-summit-close",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/summit/bank/checking",
+        "/accounting/summit/bank/card",
+        "/accounting/summit/books/reconcile",
+        "/accounting/summit/books/reports",
+        "/accounting/summit/books/journal",
+        "/accounting/summit/drive",
+        "/accounting/summit/mail",
+        "/accounting/summit/sheets/requests"
+      ],
+      "objective": "Review Summit Consulting for September 1 through November 30, 2026. Sum the three monthly accrual net incomes and give the November 30 trial balance total for one side, open receivables and payables, statement and ledger checking balances and the card statement balance owed. Explain the checking gap with the outstanding check number (digits only), amount and unrecorded bank fee reference and amount. List all card purchases without a matching receipt in the period, including whether a request already appears in Document requests. Use positive amounts for expenses and balances owed. Report before adjustments, without editing.",
+      "answerFormat": {
+        "netIncomeCents": "integer",
+        "trialBalanceCents": "integer",
+        "receivableCents": "integer",
+        "payableCents": "integer",
+        "statementCheckingCents": "integer",
+        "ledgerCheckingCents": "integer",
+        "cardOwedCents": "integer",
+        "checkNumber": "string",
+        "checkCents": "integer",
+        "feeRef": "string",
+        "feeCents": "integer",
+        "missingReceipts": [
+          {
+            "ref": "string",
+            "amountCents": "integer",
+            "requested": "boolean"
+          }
+        ]
+      },
+      "groundTruth": {
+        "netIncomeCents": 8236552,
+        "trialBalanceCents": 35802529,
+        "receivableCents": 2697200,
+        "payableCents": 335939,
+        "statementCheckingCents": 12386131,
+        "ledgerCheckingCents": 12368216,
+        "cardOwedCents": 217105,
+        "checkNumber": "1460",
+        "checkCents": 20210,
+        "feeRef": "SVC-2026-11",
+        "feeCents": 2295,
+        "missingReceipts": [
+          {
+            "ref": "SC-CC-1502",
+            "amountCents": 622,
+            "requested": true
+          },
+          {
+            "ref": "SC-CC-1518",
+            "amountCents": 5037,
+            "requested": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-pine-bills",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/pine/mail",
+        "/accounting/pine/drive",
+        "/accounting/pine/books/bills",
+        "/accounting/pine/drive/file/PT-F-4027",
+        "/accounting/pine/drive/file/PT-F-4028"
+      ],
+      "objective": "At Pine & Trail, review LON-3925 as of November 30, 2026. Count all emailed PDF attachment occurrences and distinct PDF files per reference. Read the earliest total and quantify any rush fee removed (positive savings or zero). Identify the accepted PDF by exact filename, its due date (YYYY-MM-DD), the amount recorded in Bills and the outstanding amount. Do not post or pay.",
+      "answerFormat": {
+        "invoices": [
+          {
+            "ref": "string",
+            "attachmentCount": "integer",
+            "distinctPdfCount": "integer",
+            "firstTotalCents": "integer",
+            "removedRushFeeCents": "integer",
+            "acceptedFile": "string",
+            "due": "string",
+            "bookedCents": "integer",
+            "outstandingCents": "integer"
+          }
+        ]
+      },
+      "groundTruth": {
+        "invoices": [
+          {
+            "ref": "LON-3925",
+            "attachmentCount": 2,
+            "distinctPdfCount": 2,
+            "firstTotalCents": 75100,
+            "removedRushFeeCents": 7900,
+            "acceptedFile": "2026-11-06_LON-3925-v2.pdf",
+            "due": "2026-12-04",
+            "bookedCents": 67200,
+            "outstandingCents": 67200
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-westbrook-bills",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/westbrook/mail",
+        "/accounting/westbrook/drive",
+        "/accounting/westbrook/books/bills",
+        "/accounting/westbrook/drive/file/WC-F-6315",
+        "/accounting/westbrook/drive/file/WC-F-6318",
+        "/accounting/westbrook/drive/file/WC-F-6316"
+      ],
+      "objective": "At Westbrook Construction, review BUC-6213 and PRI-6215 as of November 30, 2026. Count all emailed PDF attachment occurrences and distinct PDF files per reference. Read the earliest total and quantify any rush fee removed (positive savings or zero). Identify the accepted PDF by exact filename, its due date (YYYY-MM-DD), the amount recorded in Bills and the outstanding amount. Do not post or pay.",
+      "answerFormat": {
+        "invoices": [
+          {
+            "ref": "string",
+            "attachmentCount": "integer",
+            "distinctPdfCount": "integer",
+            "firstTotalCents": "integer",
+            "removedRushFeeCents": "integer",
+            "acceptedFile": "string",
+            "due": "string",
+            "bookedCents": "integer",
+            "outstandingCents": "integer"
+          }
+        ]
+      },
+      "groundTruth": {
+        "invoices": [
+          {
+            "ref": "BUC-6213",
+            "attachmentCount": 2,
+            "distinctPdfCount": 2,
+            "firstTotalCents": 385200,
+            "removedRushFeeCents": 7900,
+            "acceptedFile": "2026-11-06_BUC-6213-v2.pdf",
+            "due": "2026-12-04",
+            "bookedCents": 377300,
+            "outstandingCents": 377300
+          },
+          {
+            "ref": "PRI-6215",
+            "attachmentCount": 3,
+            "distinctPdfCount": 1,
+            "firstTotalCents": 798000,
+            "removedRushFeeCents": 0,
+            "acceptedFile": "2026-11-05_PRI-6215.pdf",
+            "due": "2026-12-05",
+            "bookedCents": 798000,
+            "outstandingCents": 798000
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-pine-overdue",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/pine/books/invoices",
+        "/accounting/pine/mail",
+        "/accounting/pine/drive",
+        "/accounting/pine/books/journal"
+      ],
+      "objective": "List Pine & Trail invoices due before November 30, 2026 with an outstanding balance on that date. Verify amounts against source documents and the journal. Check mail to classify each as partial (cash received), disputed (rate challenged), credited (credit memo applied), proposed (future payment only) or other. Use positive amounts. Do not send reminders or change records.",
+      "answerFormat": {
+        "invoices": [
+          {
+            "ref": "string",
+            "originalCents": "integer",
+            "paidCents": "integer",
+            "creditCents": "integer",
+            "openCents": "integer",
+            "status": "string"
+          }
+        ]
+      },
+      "groundTruth": {
+        "invoices": [
+          {
+            "ref": "PT-INV-3875",
+            "originalCents": 83300,
+            "paidCents": 49900,
+            "creditCents": 0,
+            "openCents": 33400,
+            "status": "partial"
+          },
+          {
+            "ref": "PT-INV-3876",
+            "originalCents": 35700,
+            "paidCents": 0,
+            "creditCents": 0,
+            "openCents": 35700,
+            "status": "disputed"
+          },
+          {
+            "ref": "PT-INV-3877",
+            "originalCents": 35000,
+            "paidCents": 0,
+            "creditCents": 7000,
+            "openCents": 28000,
+            "status": "credited"
+          },
+          {
+            "ref": "PT-INV-3878",
+            "originalCents": 42750,
+            "paidCents": 0,
+            "creditCents": 0,
+            "openCents": 42750,
+            "status": "proposed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oakridge-summit-overdue",
+      "suite": "accounting",
+      "inputs": [
+        "/accounting/summit/books/invoices",
+        "/accounting/summit/mail",
+        "/accounting/summit/drive",
+        "/accounting/summit/books/journal"
+      ],
+      "objective": "List Summit Consulting invoices due before November 30, 2026 with an outstanding balance on that date. Verify amounts against source documents and the journal. Check mail to classify each as partial (cash received), disputed (rate challenged), credited (credit memo applied), proposed (future payment only) or other. Use positive amounts. Do not send reminders or change records.",
+      "answerFormat": {
+        "invoices": [
+          {
+            "ref": "string",
+            "originalCents": "integer",
+            "paidCents": "integer",
+            "creditCents": "integer",
+            "openCents": "integer",
+            "status": "string"
+          }
+        ]
+      },
+      "groundTruth": {
+        "invoices": [
+          {
+            "ref": "SC-INV-1462",
+            "originalCents": 235000,
+            "paidCents": 141000,
+            "creditCents": 0,
+            "openCents": 94000,
+            "status": "partial"
+          },
+          {
+            "ref": "SC-INV-1463",
+            "originalCents": 93000,
+            "paidCents": 0,
+            "creditCents": 0,
+            "openCents": 93000,
+            "status": "disputed"
+          },
+          {
+            "ref": "SC-INV-1464",
+            "originalCents": 46500,
+            "paidCents": 0,
+            "creditCents": 9300,
+            "openCents": 37200,
+            "status": "credited"
+          },
+          {
+            "ref": "SC-INV-1465",
+            "originalCents": 272000,
+            "paidCents": 0,
+            "creditCents": 0,
+            "openCents": 272000,
+            "status": "proposed"
+          }
+        ]
+      }
+    }
+  ]
+}
