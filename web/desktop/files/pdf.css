@@ -1,0 +1,29 @@
+.df-pdf-tools {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  background: #30343b; color: #fff; gap: 3px; padding: 5px; font-size: 12px;
+}
+.df-pdf-tools button { height: 28px; min-width: 28px; padding: 0 8px; }
+.df-pdf-tools button[aria-label] { font-size: 19px; }
+.df-pdf-tools button:enabled:hover, .df-pdf-tools button[aria-pressed="true"] { background: #545e6e; }
+.df-pdf-tools span { text-align: center; min-width: 40px; font-variant-numeric: tabular-nums; }
+.df-pdf-tools button:last-child { color: #ccd3df; font-size: 11px; }
+.df-pdf-page {
+  min-height: 0; flex: 1; display: flex; padding: 10px; overflow: auto;
+  overscroll-behavior: contain; background: #646972; color: white;
+}
+.df-pdf-page > * { margin: auto; }
+.df-pdf-sheet { flex: none; position: relative; box-shadow: 0 2px 10px #0004; }
+.df-pdf-sheet:empty::before { content: 'Loading…'; }
+.df-pdf-sheet canvas { display: block; }
+.df-pdf-text {
+  position: absolute; inset: 0; overflow: hidden; line-height: 1; text-align: left; user-select: text;
+  text-size-adjust: none; -webkit-text-size-adjust: none; forced-color-adjust: none;
+}
+.df-pdf-text :is(span, br) {
+  position: absolute; transform-origin: 0 0; color: transparent; white-space: pre; cursor: text;
+}
+.df-pdf-text ::selection { background: #3388ef55; color: transparent; }
+.df-pdf-notice { border: 0; border-radius: 9px; padding: 18px; width: min(640px, 95vw); }
+.df-pdf-notice form { display: flex; align-items: center; justify-content: space-between; }
+.df-pdf-notice pre { max-height: 60vh; overflow: auto; white-space: pre-wrap; user-select: text; }
+.df-pdf-notice::backdrop { background: #10162266; }

@@ -1,0 +1,82 @@
+.xdb-overview,.xdb-detail {
+  --xdb-border:#d8dade;
+  --xdb-link:#1556bc;
+  font:400 15px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;
+  color:#1e3145;
+  min-height:calc(100dvh - var(--xnh-height));
+}
+.xdb-overview {background:#f1f2f3}
+.xdb-head {background:white;border-bottom:1px solid var(--xdb-border);min-height:60px;padding:11px 16px}
+.xr .xdb-head h1,.xr .xdb-card h2 {font-size:17px;font-weight:600}
+.xdb-head .xr-actions {flex-wrap:wrap;gap:8px}
+.xr .xdb-action {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:36px;padding:6px 15px;font-size:15px;line-height:22px;font-weight:600;
+  color:var(--xdb-link);background:white;border:1px solid #1f68dd;border-radius:4px;
+}
+.xr .xdb-action:hover {text-decoration:none;background:#edf4ff}
+.xr .xdb-blue {color:white;background:#1f68dd;border-color:#1f68dd}
+.xr .xdb-blue:hover {background:var(--xdb-link)}
+.xdb-overview .xr-kebab>summary {height:36px;width:36px}
+.xdb-overview .xr-kebab svg {width:22px;height:22px}
+.xr .xdb-list {width:min(1160px,calc(100% - 32px));margin:auto;padding-top:20px}
+.xdb-card {background:white;border:1px solid var(--xdb-border);border-radius:4px;margin-bottom:24px}
+.xdb-card>header {min-height:90px;padding:20px;border-bottom:1px solid var(--xdb-border)}
+.xr .xdb-card h2 {margin-bottom:4px}
+.xr .xdb-card :is(h2,.xdb-empty) a {color:var(--xdb-link)}
+.xdb-body {padding:20px}
+.xdb-body dl {
+  display:grid;grid-template-columns:1fr auto;gap:4px 22px;margin:0;
+  text-align:right;font-variant-numeric:tabular-nums;
+}
+.xdb-body dd {margin:0;font-weight:600}
+.xdb-empty {display:grid;justify-items:start;gap:8px}
+.xdb-detail {background:white;font-size:14px}
+.xdb-detail .xdb-head {padding:10px 34px}
+.xdb-head>.xr-dropdown {width:fit-content}
+.xr .xdb-head>.xr-dropdown summary {font-size:20px;color:#1e3145;padding-top:2px}
+.xdb-head>.xr-dropdown span {font-weight:400}
+.xr .xdb-detail main {padding:18px 34px 60px}
+.xr .xdb-detail main>h1 {font-size:21px;margin-bottom:16px}
+.xdb-balances,.xdb-auto,.xdb-tabs {display:flex;align-items:center;gap:18px}
+.xdb-balances {flex-wrap:wrap;gap:12px 24px;color:#475664}
+.xdb-balances strong {display:block;color:#1e3145;font-size:17px;font-weight:600}
+.xdb-balances .xr-actions {margin-left:auto;gap:14px;flex-wrap:wrap}
+.xr .xdb-balances .xr-manage>summary,.xr .xdb-switch {
+  display:inline-flex;align-items:center;gap:5px;border:1px solid #b8c0c9;
+  border-radius:4px;min-height:34px;padding:5px 12px;color:#1e3145;font-size:13px;
+}
+.xdb-switch span {color:#536372;background:#e6e9ed;padding:2px 6px;font-size:11px;border-radius:4px}
+.xdb-auto {padding:12px 16px;margin-top:18px;background:#e9f4ff;border-radius:4px;gap:12px}
+.xdb-auto>span {
+  display:grid;place-items:center;width:20px;height:20px;flex:none;
+  border-radius:50%;background:#1767c0;color:white;font:700 16px/20px Georgia,serif;
+}
+.xr .xdb-auto>button {margin-left:auto;white-space:nowrap}
+.xdb-tabs {margin:14px 0 20px;gap:0;overflow:auto;border-bottom:1px solid var(--xdb-border)}
+.xr .xdb-tabs a {
+  color:#364657;font-weight:500;padding:12px 18px;white-space:nowrap;
+  border-bottom:3px solid transparent;outline-offset:-3px;
+}
+.xr .xdb-tabs a[aria-current=page] {border-color:#1f68dd;color:var(--xdb-link);font-weight:600}
+.xr .xdb-tabs a:hover {background:#f2f6fc;text-decoration:none}
+.xr .xdb-detail .xrc {padding:0}
+@media (max-width:900px) {
+  .xdb-balances .xr-actions {margin-left:0}
+  .xdb-detail .xdb-head,.xr .xdb-detail main {padding-inline:16px}
+}
+@media (max-width:600px) {
+  .xr .xdb-list {width:calc(100% - 20px);padding-top:12px}
+  .xdb-head .xr-actions {gap:6px}
+  .xr .xdb-head .xdb-action {padding-inline:8px;font-size:13px}
+  .xdb-card {margin-bottom:14px}
+  .xdb-body,.xdb-card>header {padding:14px}
+  .xdb-body dl {width:100%;gap:4px;font-size:13px}
+  .xdb-body dt {text-align:left}
+  .xdb-auto {flex-wrap:wrap}
+  .xdb-auto div {flex:1}
+  .xdb-auto>button {width:100%;text-align:left;padding-left:32px}
+  .xdb-balances {gap:12px}
+  .xdb-balances>strong {width:100%}
+  .xdb-balances .xr-actions {gap:8px}
+}

@@ -1,0 +1,63 @@
+.xr .xi-import {
+  max-width:720px;
+  margin:auto;
+  border:1px solid #d6d8db;
+  border-radius:4px;
+  background:#fff;
+  box-shadow:0 1px 2px #0d1a2b0a;
+  color:#222b38;
+  font-size:15px;
+  overflow-wrap:anywhere;
+}
+.xr .xi-wide {max-width:none}
+.xi-content {padding:24px}
+.xr .xi-import h2 {font-size:20px;line-height:1.35;font-weight:600}
+.xr .xi-import p {margin:6px 0 18px}
+.xr .xi-import footer {border-top:1px solid #d6d8db;padding:16px 24px;display:flex;align-items:center;gap:18px}
+.xi-import footer span {flex:1}
+.xr .xi-import .xi-secondary,.xr .xi-import .xr-primary {
+  min-height:40px;min-width:80px;padding:8px 16px;border-radius:3px;font-size:15px;font-weight:600
+}
+.xr .xi-import .xi-secondary {border:1px solid #a7adb5;background:#fff}
+.xr .xi-import .xi-secondary:hover {border-color:currentColor;background:#f4f8ff}
+.xr .xi-import .xi-alert {margin:16px 0 0;border-left:4px solid #ce3444;background:#fff1f0;padding:12px 16px}
+.xi-drop {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  border:1px dashed #929ba6;border-radius:4px;padding:32px 16px;gap:12px;
+}
+.xi-drop>svg {width:28px;height:28px;color:#535e6a}
+.xi-drop[data-dragging=true] {border-color:#2765bf;background:#eef6ff}
+.xi-drop[data-dragging=true]>* {pointer-events:none}
+.xi-downloads {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:20px}
+.xr .xi-downloads select {flex:1 1 260px}
+.xr .xi-import select {height:40px;border:1px solid #9ea2a8;background:#fff;border-radius:3px;font-size:15px;color:#222b38}
+.xi-preview {display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:14px;margin-bottom:6px}
+.xr .xi-preview button {font-size:22px;width:26px;line-height:28px}
+.xi-fields {border:1px solid #d6d8db;border-radius:2px}
+.xi-assignment {display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:6px;font-size:14px}
+.xi-assignment+.xi-assignment {border-top:1px solid #ccc}
+.xi-assignment>* {min-width:0}
+.xi-sample,.xi-assignment select {width:100%;margin-top:3px;display:block}
+.xi-sample {display:flex;align-items:center;gap:18px;background:#eff0f2;padding:0 12px;color:#363b46;height:40px;font-size:15px;border-radius:2px}
+.xi-sample svg {flex:none;width:18px;height:18px}
+.xi-sample span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.xi-summary {display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;font-size:14px}
+.xi-summary strong {color:#137040}
+.xi-scroll {overflow:auto;max-height:55vh;margin-top:14px;border:1px solid #d6d8db}
+.xr .xi-scroll table {border-spacing:0;border-collapse:separate;width:100%;font-size:15px}
+.xr .xi-scroll :is(td,th) {padding:10px 6px;height:48px;text-align:left;border:none;border-bottom:1px solid #ccc;white-space:nowrap}
+.xr .xi-scroll tr:last-child td {border-bottom:none}
+.xr .xi-scroll th {background:#fff;position:sticky;top:0;color:#353c49;height:36px;font-size:13px;padding-block:6px;font-weight:500}
+.xr .xi-scroll th button {font:inherit;color:inherit}
+.xr .xi-scroll td:is(:nth-child(3),:nth-child(4)) {white-space:normal;min-width:114px}
+.xr .xi-scroll :is(td,th):last-child {text-align:right;padding-right:12px}
+.xr .xi-scroll tr:hover td {background:#f5f8fc}
+.xr .xi-scroll input[type=checkbox] {accent-color:#286bc2;width:20px;height:20px;cursor:pointer;vertical-align:middle;margin:0;padding:0}
+@media(max-width:700px) {
+  .xi-content,.xr .xi-import footer {padding:14px}
+  .xr .xi-import footer {gap:10px}
+  .xi-assignment {grid-template-columns:1fr 1fr;padding:10px}
+  .xi-assignment label {grid-column:1/-1}
+  .xi-sample {gap:6px;padding:0 6px}
+  .xi-drop {flex-direction:column;text-align:center}
+}

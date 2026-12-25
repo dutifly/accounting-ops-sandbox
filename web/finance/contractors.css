@@ -1,0 +1,43 @@
+.q-tax .tax-deadline {display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#e5f4fc;color:#154867;border-radius:5px;padding:13px 16px}
+.q-tax .tax-deadline span {margin-left:auto}
+.q-tax .tax-cards {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.q-tax .tax-cards .q-card {padding:17px 18px;color:var(--gray);border-top:4px solid #8193a3}
+.q-tax .tax-cards .q-card:nth-child(3) {border-top-color:#2ca01c}
+.q-tax .tax-cards .q-card:last-child {border-top-color:#e99038}
+.q-tax .tax-cards strong {display:block;font-size:25px;color:var(--ink);margin-top:5px;font-weight:600}
+.q-tax .q-tools label:last-child {margin-left:auto;display:flex;align-items:center;gap:6px}
+.q-tax input[type=checkbox] {accent-color:#108000;width:16px;height:16px}
+.qbo .q-ui .q-tax table {min-width:930px}
+.qbo .q-ui .q-tax th {white-space:normal;font-size:11px;text-wrap:balance}
+.qbo .q-ui .q-tax :is(td,th) {padding-inline:9px}
+.q-tax th:first-child {width:20%}
+.q-tax th:nth-child(6) {width:17%}
+.q-tax .q-payee {font-size:14px;font-weight:600}
+.q-tax small {display:block;font-size:12px;color:var(--gray);margin-top:4px;font-weight:400}
+.tax-ready {color:#146623}
+.tax-review {color:#974509}
+.tax-missing,.tax-detail [role=alert] {color:#b32920;font-weight:600}
+.tax-detail .fin-sheet {width:min(510px,95vw);max-height:none;height:100dvh;margin:0 0 0 auto;border-radius:0;padding:26px}
+.tax-detail .fin-sheet :is(p,small) {color:var(--quiet);margin:5px 0}
+.tax-detail .fin-sheet .tax-status {background:#f4f5f8;padding:12px;margin-bottom:12px}
+.tax-detail .tax-choice {display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tax-detail .tax-choice span {flex:1}
+.tax-detail .tax-choice small {display:block;font-size:13px}
+.tax-detail .tax-choice input {accent-color:#108000}
+.tax-detail .tax-fields label {display:grid;gap:6px;margin:15px 0;font-size:14px;font-weight:600}
+.tax-detail .tax-fields button+button {margin-left:14px}
+.tax-detail .fin-sheet h3 {margin:24px 0 8px}
+.tax-detail .fin-sheet section {border-block-start:1px solid var(--line);padding:14px 0}
+.tax-detail .fin-sheet section span {float:right}
+.tax-detail .fin-sheet section b {font-size:13px}
+.tax-detail .fin-sheet section button {display:block;white-space:normal;margin-top:16px}
+.tax-detail .fin-sheet footer {justify-content:flex-end}
+@media(max-width:1160px) {
+  .q-tax .tax-cards {gap:8px}
+  .q-tax .tax-cards .q-card {font-size:12px;padding:12px}
+  .q-tax .tax-cards strong {font-size:21px}
+}
+@media(max-width:820px) {
+  .q-tax .tax-cards {grid-template-columns:repeat(2,1fr)}
+  .qbo .q-ui>.q-tabs {overflow:auto;white-space:nowrap}
+}

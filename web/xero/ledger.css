@@ -1,0 +1,120 @@
+.xr .xl-ledger {
+  --rule:#d9dfe3;
+  --link:#00759f;
+  border:1px solid var(--rule);
+  background:white;
+  color:#333;
+  font:12px/1.45 Arial,sans-serif;
+  min-width:0;
+}
+.xr .xl-ledger button {color:var(--link);font-size:inherit}
+.xr .xl-ledger button:disabled {color:#666;opacity:.65}
+.xr .xl-ledger button:not(:disabled):hover {text-decoration:underline}
+.xr .xl-ledger .xl-btn {
+  padding:5px 12px;
+  border:1px solid #c4cdd4;
+  border-radius:3px;
+  background:linear-gradient(#fff,#e9edef);
+  box-shadow:inset 0 1px white,0 1px 1px #1231;
+  font-weight:bold;
+}
+.xr .xl-ledger .xl-btn:not(:disabled):hover {filter:brightness(.97);text-decoration:none}
+.xr .xl-ledger .xl-delete,.xr .xl-ledger .xl-submit {background:#c93129;color:white;border-color:#a82924;box-shadow:none}
+.xr .xl-ledger .xl-submit {background:#158640;border-color:#107738}
+.xr .xl-bar,.xr .xl-info,.xr .xl-buttons,.xr .xl-popup footer {
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+}
+.xr .xl-bar,.xr .xl-info {padding:9px 10px;background:#f9fafb;min-height:44px}
+.xr .xl-info {background:#fff;overflow-wrap:anywhere;border-bottom:1px solid var(--rule)}
+.xr .xl-info span,.xr .xl-pages label,.xr .xl-bar .xl-buttons {margin-left:auto}
+.xr .xl-bar span {color:#69747a}
+.xr .xl-bar select {
+  color:var(--link);
+  font:inherit;
+  border:0;
+  background:none;
+  cursor:pointer;
+  padding:4px 0;
+  width:auto;
+}
+.xr .xl-ledger input[type=checkbox] {width:14px;height:14px;vertical-align:middle;margin:0;cursor:pointer;accent-color:#0077a9}
+.xr .xl-scroll {overflow:auto}
+.xr .xl-scroll table {border-collapse:collapse;width:100%;text-align:left;font:inherit;min-width:840px}
+.xr .xl-scroll :is(th,td) {
+  padding:8px 7px;
+  border-bottom:1px solid var(--rule);
+  white-space:nowrap;
+  vertical-align:middle;
+  line-height:1.4;
+}
+.xr .xl-scroll th {
+  padding-block:6px;
+  background:linear-gradient(#fff,#f3f5f6);
+  border:1px solid var(--rule);
+  color:#354046;
+  font-size:11.5px;
+  font-weight:bold;
+  white-space:normal;
+  line-height:1.15;
+}
+.xr .xl-scroll th:first-child {border-left:0}
+.xr .xl-scroll th:last-child {border-right:0}
+.xr .xl-scroll th button {color:inherit;font-weight:inherit;text-align:inherit;white-space:nowrap}
+.xr .xl-scroll table[aria-label="Account transactions"] th:not([aria-sort]) button {color:var(--link)}
+.xr .xl-scroll th[aria-sort] button::after {
+  display:inline-block;
+  margin:0 0 2px 4px;
+  content:"";
+  border-inline:4px solid transparent;
+  border-top:4px solid;
+}
+.xr .xl-scroll th[aria-sort="ascending"] button::after {transform:rotate(180deg)}
+.xr .xl-scroll td.xl-long {white-space:normal;min-width:84px;max-width:260px;overflow-wrap:anywhere}
+.xr .xl-scroll td button {font:inherit;text-align:left;overflow-wrap:anywhere}
+.xr .xl-scroll .xl-num {text-align:right;font-variant-numeric:tabular-nums}
+.xr .xl-scroll tbody tr {cursor:pointer}
+.xr .xl-scroll tbody tr:hover {background:#eaf5fb}
+.xr .xl-scroll tbody tr[data-checked=true] {background:#fff8d9}
+.xr .xl-done,.xr .xl-pending {font-weight:bold;color:#398015}
+.xr .xl-pending {color:#bd5600}
+.xr .xl-empty {text-align:center;padding:38px 12px;color:#52626c;font-size:14px}
+.xr .xl-notice {padding:12px;background:#e8f5dc;color:#24640f}
+.xr .xl-search {
+  display:grid;
+  grid-template-columns:minmax(210px,1.8fr) repeat(2,minmax(150px,1fr)) auto;
+  gap:12px;
+  padding:16px;
+  background:#edf6fb;
+  border-bottom:1px solid #c9dce8;
+}
+.xr .xl-search label {display:flex;flex-direction:column;gap:4px;font-weight:bold}
+.xr .xl-search :is(input:not([type=checkbox]),select) {font:inherit;font-weight:normal;padding:5px 6px;height:30px;width:100%;border-radius:2px}
+.xr .xl-search input:disabled {background:#eef1f3}
+.xr .xl-search .xl-exact {flex-direction:row;align-self:end;align-items:center;height:30px;font-weight:normal;gap:6px}
+.xr .xl-search .xl-buttons {grid-column:1/-1}
+.xr .xl-popup {
+  width:min(510px,94vw);
+  font:14px/1.45 Arial,sans-serif;
+  color:#293d49;
+  padding:0;
+  border:1px solid #a1acb2;
+  border-radius:5px;
+  box-shadow:0 12px 40px #14283744;
+  overflow-wrap:anywhere;
+}
+.xr .xl-popup::backdrop {background:#18364a66}
+.xr .xl-popup header,.xr .xl-popup footer {padding:13px 18px;background:#f4f7f9}
+.xr .xl-popup header {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ced9e0}
+.xr .xl-popup header button {font-size:23px;font-weight:normal;line-height:1}
+.xr .xl-popup footer {border-top:1px solid #ced9e0;justify-content:flex-end;font-size:13px}
+.xr .xl-popup .xl-message {padding:8px 18px 18px}
+.xr .xl-popup [role=alert] {color:#ae2616}
+.xr .xl-popup dl {margin:0;padding:16px 18px;display:grid;grid-template-columns:100px 1fr;gap:7px}
+.xr .xl-popup dl+dl {border-top:1px solid #dce1e6}
+.xr .xl-popup dt {color:#526570}
+.xr .xl-popup dd {margin:0}
+@media(max-width:760px) {
+  .xr .xl-search {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .xr .xl-search label:first-child {grid-column:1/-1}
+  .xr .xl-popup dl {grid-template-columns:80px 1fr}
+}

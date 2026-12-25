@@ -1,0 +1,131 @@
+.xw {
+  --link:#1f68dd;
+  --rule:#dbdfe3;
+  --muted:#616b7a;
+  color:#1e3145;
+  font:400 13px/19px Inter,"Helvetica Neue",Arial,sans-serif;
+}
+.xw {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-width:0;
+  min-height:0;
+  padding:20px 24px;
+  container-type:inline-size;
+}
+.xr .xw :where(a,button):not(:where(.xr-menu *)) {color:var(--link);font-weight:400}
+.xr .xw .xw-red {color:#b21c37}
+.xw-heading,.xw-actions {display:flex;align-items:center;gap:8px}
+.xw-heading {position:relative;margin-bottom:14px}
+.xr .xw-heading h2 {font:600 17px/20px Inter,"Helvetica Neue",Arial,sans-serif;flex:1;margin:0}
+.xr .xw .xw-heading h2 a {color:inherit;font-weight:inherit}
+.xw-heading h2 span {font-weight:400}
+.xw-heading .xr-kebab {position:absolute;right:-15px;top:50%;transform:translateY(-50%);z-index:3}
+.xw-heading .xr-kebab[open] {z-index:6}
+.xw-heading .xr-kebab svg {width:15px}
+.xw-actions {margin-top:auto;flex-wrap:wrap}
+.xr .xw .xw-actions>:is(a,button),.xr .xw-actions summary,.xr .xw .xw-heading>button {
+  border:1px solid #c7cdd2;
+  color:#1e3145;
+  background:white;
+  border-radius:5px;
+  font-weight:500;
+  padding:5px 8px;
+  line-height:20px;
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+}
+.xr .xw-actions :is(a,button,summary):hover,.xr .xw .xw-heading>button:hover {background:#f1f4f7;text-decoration:none}
+.xw-actions summary::after {content:"";border:5px solid transparent;border-bottom:0;border-top-color:currentColor;margin-left:9px}
+.xw-actions .xr-menu {top:auto;bottom:calc(100% + 4px);min-width:160px}
+.xw-actions details:last-child .xr-menu {left:auto;right:0}
+.xw-totals {display:grid;grid-template-columns:1fr 1fr;row-gap:4px}
+.xw-totals strong {display:block;font-size:22px;line-height:28px;font-weight:500;color:#3c4958}
+.xw-totals>div:nth-child(2) {position:relative;padding-left:24px}
+.xw-totals>div:nth-child(2)::before {
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--rule)
+}
+.xw-status {border-top:1px solid var(--rule);padding-top:9px;margin-bottom:16px}
+.xw-status div {display:flex;justify-content:space-between;line-height:24px}
+.xw-chart {display:flex;flex-direction:column;margin:14px 0;flex:1;min-height:0;--labels:42px}
+.xw-bills .xw-chart {--labels:55px}
+.xw-plot {margin:0 0 var(--labels) 25px;position:relative;flex:1}
+.xw-grid {position:absolute;inset:0 0 auto;border-top:1px solid var(--rule);pointer-events:none}
+.xw-grid:nth-child(2) {top:50%}
+.xw-grid:nth-child(3) {top:100%;border-color:#9ea6ad}
+.xw-grid span {position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-size:11px;color:var(--muted)}
+.xw-series {display:flex;position:absolute;inset:0}
+.xr .xw .xw-group {
+  display:flex;flex:1;flex-direction:column-reverse;align-items:center;height:100%;
+  text-align:center;position:relative;font-size:11px;color:var(--muted);line-height:13px;
+}
+.xw-group:is(:hover,:focus-visible) {background:#1f68dd0a}
+.xw-group:is(:hover,:focus-visible) .xw-bar {filter:brightness(1.07)}
+.xw-bar {width:73%;border-radius:5px 5px 0 0;background:#abd4ff;border:1px solid #4779df;border-bottom:0}
+.xw-axis {position:absolute;top:calc(100% + 5px);inset-inline:2px;text-align:center;text-wrap:balance}
+:is(.xw-invoices,.xw-bills) .xw-bar-0 {background:#475364;border-color:#475364}
+:is(.xw-invoices,.xw-bills) .xw-bar-0:has(+.xw-bar) {border-radius:0}
+.xw-cash .xw-chart {--labels:22px;margin:16px 0 42px}
+.xw-cash .xw-plot,.xw-profit .xw-plot {margin-left:40px}
+.xr .xw-cash .xw-group {flex-direction:row;align-items:flex-end;justify-content:center;gap:4px}
+.xw-cash .xw-bar {width:36%;border-radius:5px 5px 0 0}
+.xw-cash .xw-bar-1,.xw-key button:last-child::before {background:#8592f7;border-color:#7380df}
+.xw-key {display:flex;justify-content:flex-end;margin:8px 8px 0;gap:14px}
+.xr .xw .xw-key button {display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}
+.xw-key button::before {content:"";width:11px;height:11px;border-radius:50%;border:1px solid #4779df;background:#abd4ff}
+.xw-key button[aria-pressed=false] {text-decoration:line-through;opacity:.65}
+.xw-profit .xw-totals {display:block}
+.xw-profit .xw-chart {--labels:18px;margin:16px 0 38px}
+.xw-profit .xw-bar {width:83%}
+.xw-profit .xw-group:first-child .xw-bar {background:#4779df}
+.xw-profit .xw-axis {color:var(--link)}
+.xw-profit .xw-axis span {color:var(--muted)}
+.xw-tasks {padding:0}
+.xw-tasks .xw-heading {margin:0 24px;padding:12px 18px 12px 0}
+.xw-tasks form {padding:12px 20px 12px 24px;display:flex;align-items:center;gap:16px;border-block:1px solid var(--rule)}
+.xr .xw-tasks form input {flex:1;height:32px;border-radius:5px;border-color:#c7cdd2;font-size:13px}
+.xr .xw-tasks form button {color:white;border-radius:100%;background:#435166;display:grid;place-items:center;width:15px;height:15px}
+.xw-tasks form svg {width:13px;height:13px}
+.xw-tasklist {flex:1;overflow:auto}
+.xw-tasklist details {padding:8px 0 9px;border-bottom:1px solid var(--rule)}
+.xw-tasklist details:last-child {border:0}
+.xr .xw-tasklist summary {list-style:none;display:flex;align-items:center;gap:14px;padding:4px 28px;font-weight:500;color:inherit}
+.xw-tasklist summary::-webkit-details-marker {display:none}
+.xw-tasklist summary::before {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+.xw-tasklist details[open] summary::before {transform:rotate(45deg)}
+.xr .xw .xw-tasklist :is(a,button,label) {
+  display:block;color:inherit;text-align:left;width:100%;padding:6px 24px 6px 50px;
+  line-height:20px;overflow-wrap:anywhere;
+}
+.xw-tasklist :is(a,button,label):hover {background:#f5f7fa}
+.xw-tasklist .xw-alert {box-shadow:inset 3px 0 #b21c37}
+.xr .xw-tasklist small {display:block;color:var(--muted);font-size:13px}
+.xw-tasklist a span {float:right;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.xw-tasklist a svg {width:16px;height:16px}
+.xw-tasklist label input {margin:0 8px 0 -20px;vertical-align:middle}
+.xw-scroll {flex:1;min-height:0;overflow:auto}
+.xw-scroll table {width:100%;border-collapse:collapse;color:inherit;font-size:13px}
+.xw-scroll :is(th,td) {padding:10px 7px;line-height:19px;text-align:left;border-bottom:1px solid var(--rule)}
+.xw-scroll :is(th,td):first-child {padding-left:0}
+.xw-scroll :is(th,td):last-child {padding-right:0;text-align:right}
+.xw-scroll th {font-size:11px;padding-block:0 3px;line-height:17px;font-weight:400;color:var(--muted);white-space:nowrap}
+.xr .xw-scroll th button {color:inherit}
+.xw-payments .xw-scroll {margin-bottom:12px;position:relative;scrollbar-width:thin}
+.xw-payments .xw-scroll td:first-child {white-space:nowrap}
+.xw-payments .xw-scroll td:nth-child(2) {width:40%}
+.xw-payments .xw-scroll td:nth-child(3) {white-space:nowrap}
+.xw-watchlist .xw-scroll td:nth-child(2) {width:40%}
+.xw-watchlist .xw-scroll :is(th,td):nth-child(3),.xw-expenses .xw-scroll :is(th,td):nth-child(2) {text-align:right}
+.xw-watchlist .xw-scroll tr:last-child td,.xw-expenses .xw-scroll td {border:0}
+.xw-expenses .xw-scroll {margin-top:16px}
+.xw-expenses .xw-scroll td {padding-block:5px}
+@container (max-width:335px) {
+  .xw-heading h2 span {display:block;font-size:13px}
+  .xw-totals strong {font-size:17px}
+  .xw-totals>div:nth-child(2) {padding-left:12px}
+  .xw-group .xw-axis {font-size:9px;inset-inline:0}
+  .xw-actions {gap:4px}
+  .xw-scroll :is(th,td) {padding-inline:4px}
+}

@@ -1,0 +1,68 @@
+.xh {
+  container:xhome / inline-size;background:#ebedf0;color:#1e3145;--blue:#1f68dd;
+  font:400 13px/19px Inter,Arial,sans-serif;min-height:calc(100vh - var(--xnh-height));
+}
+.xh-mast {padding:12px 20px;background:white;min-height:72px;border-bottom:1px solid #dadfe4}
+.xr .xh-mast h1 {display:flex;align-items:center;gap:8px;font-size:24px;line-height:32px}
+.xh-mast h1 span {width:32px;text-align:center;background:#f4b6ae;color:#663329;font-size:13px;font-weight:500;border-radius:4px}
+.xr .xh-mast button,.xr .xh-toolbar .xr-actions>button:first-child {font-weight:400;color:var(--blue)}
+.xr .xh-shell {margin:auto;--cols:1;width:min(calc(100% - 32px),440px)}
+.xh-toolbar {margin-bottom:16px}
+.xr .xh-toolbar h2,.xr .xh>.xr-modal h2 {font-size:22px;line-height:26px}
+.xr .xh-button,.xr .xh-editbar button {
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;border-radius:6px;
+  color:inherit;border:1px solid #c7cdd2;background:white;padding:5px 9px;line-height:20px;font-weight:500
+}
+.xh-button svg {width:16px;height:16px}
+.xr .xh-button:hover,.xr .xh-editbar button:hover {text-decoration:none;background:#f4f6f7}
+.xr .xh .xh-button.xh-blue,.xr .xh .xw .xw-actions>.xh-blue {background:var(--blue);border-color:var(--blue);color:white}
+.xr .xh .xh-blue:hover,.xr .xh .xw .xw-actions>.xh-blue:hover {background:#1659bf}
+.xh-grid {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:251px;gap:20px;grid-auto-flow:dense}
+.xhome-card,.xh-tips {border-radius:12px;background:white;box-shadow:0 0 0 1px #000a1e14}
+.xhome-card {display:flex;flex-direction:column;position:relative;grid-row:span 2}
+.xh-small {grid-row:span 1}
+.xh-bank .xw-heading {margin-bottom:5px}
+.xr .xh-bank small {color:#616b7a;font-size:12px;line-height:16px}
+.xh-bank .xw-totals {margin:13px 0 14px}
+.xh-bank .xw-status {margin:0}
+.xh-tips {margin-bottom:20px;padding:20px 24px;font-size:15px;line-height:22px}
+.xr .xh-tips h2 {font-size:17px;margin-bottom:8px}
+.xr .xh-tips button {font-size:22px}
+.xh-editing article {cursor:grab;outline:1px solid #97a3b1}
+.xh-editing article:active {cursor:grabbing}
+.xh-editbar {display:flex;align-items:center;gap:6px;border-radius:0 0 12px 12px;background:#e1e5e9;padding:12px 20px;flex:none}
+.xh-editbar button:nth-child(4) {margin-left:auto}
+.xh-compact .xw {overflow:auto}
+.xh-compact .xw-chart {display:none}
+.xh-compact .xw-scroll {min-height:72px}
+.xh-compact .xw-heading {margin-bottom:6px}
+.xh-compact .xw-status {margin-bottom:4px}
+.xh>.xr-modal {width:min(400px,94vw);max-height:90dvh;border-radius:12px}
+.xh>.xr-modal>header {padding:20px}
+.xh>.xr-modal>section {max-height:calc(90dvh - 132px)}
+.xh>.xr-modal h3 {font-size:16px;margin:12px 0}
+.xr .xh>.xr-modal label {display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:400;border-bottom:1px solid #e7eaec;margin:0;padding:12px 0;cursor:pointer}
+.xh>.xr-modal small {display:block}
+.xr .xh>.xr-modal input {appearance:none;width:36px;border:0;flex:none;height:20px;border-radius:10px;background:#778597;padding:2px;cursor:pointer}
+.xh>.xr-modal input:before {display:block;content:'';height:16px;width:16px;border-radius:50%;background:white}
+.xr .xh>.xr-modal input:checked {background:var(--blue)}
+.xh>.xr-modal input:checked:before {transform:translateX(16px)}
+.xh>.xr-modal section>a {display:block;margin-top:12px}
+@container xhome (min-width:1000px){.xr .xh-shell {--cols:2;width:900px}}
+@container xhome (min-width:1400px){.xr .xh-shell {--cols:3;width:1360px}}
+@media(max-width:799px){
+  .xr .xh-mast h1 {font-size:28px;letter-spacing:-.5px}
+  .xh-mast h1 span {display:none}
+  .xh-mast {gap:8px;padding-block:20px}
+  .xr .xh-shell {padding-top:24px}
+}
+@container xhome (max-width:439px){
+  .xr .xh-toolbar h2 {font-size:18px}
+  .xh-bank .xw-totals>div:nth-child(2) {padding-left:10px}
+  .xr .xh-bank .xw-actions>button {padding:5px 6px;font-size:12px}
+  .xr .xh .xw {padding:16px}
+}
+@container xhome (max-width:365px){
+  .xh-grid {grid-auto-rows:276px}
+  .xr .xh-toolbar h2 {font-size:16px}
+}

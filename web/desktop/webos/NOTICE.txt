@@ -1,0 +1,38 @@
+WebOS
+https://github.com/Martin-R-D/WebOS/tree/03aa7d8d19d954c36bfb94608aef1ec3e97cc5cd
+
+Selected and adapted by Dutifly for the desktop.
+From the upstream src/ directory:
+
+  types/index.ts, stores/useWindowStore.ts  -> webos/useWindowStore.ts
+  lib/helpers.ts, lib/useCompact.ts          -> webos/helpers.ts
+  shell/Window/Window.tsx and Window.css    -> webos/Window.tsx and Window.css
+  App.tsx, shell/Desktop/Desktop.tsx        -> Desktop.tsx
+  shell/Desktop/Desktop.css                 -> desktop.css
+  shell/Taskbar/Taskbar.tsx                 -> Taskbar.tsx
+
+Local changes include app launch parameters, viewport sizing, window
+focus and snapping over frames, a local launcher, taskbar and visual styling.
+The upstream filesystem, system services, apps and boot flow are omitted.
+
+MIT License
+
+Copyright (c) 2026 Martin-R-D
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,100 @@
+.qba {
+  --qba-border:#d6dde1;
+  --qba-accent:#087840;
+  --qba-blue:#0563a4;
+  --qba-muted:#53636c;
+  background:#f4f6f7; color:#26333b;
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  min-height:calc(100dvh - var(--firm-bar-height,52px));
+  display:grid; grid-template-columns:206px minmax(0,1fr)
+}
+.qba :is(h1,h2,h3,p,dl) {margin:0}
+.qba h1 {font-size:clamp(23px,2.3vw,31px); letter-spacing:-.035em}
+.qba h2 {font-size:19px; letter-spacing:-.02em}
+.qba h3 {font-size:15px}
+.qba small {font-size:12px}
+.qba :is(button, select) {cursor:pointer}
+.qba :is(button, a, input, select, textarea):focus-visible {outline:3px solid #50a7e3; outline-offset:1px}
+.qba a, .qba .qba-link {color:var(--qba-blue); cursor:pointer; text-decoration:none; font-weight:600; padding:0; border:0; background:none}
+.qba a:hover,.qba .qba-link:hover {text-decoration:underline}
+.qba button {font:inherit; font-weight:600; color:#354649; background:white; padding:8px 18px; border-radius:24px; border:1px solid #9dabb0}
+.qba button:hover {background:#f1f6f6}
+.qba button.qba-primary {color:#fff; background:var(--qba-accent); border-color:var(--qba-accent)}
+.qba button.qba-primary:hover {filter:brightness(.93)}
+.qba button:disabled {cursor:not-allowed;opacity:.54}
+.qba .qba-rail {background:#233039; color:white; padding:24px 12px; min-width:0}
+.qba .qba-brand {display:flex;align-items:center;gap:8px;letter-spacing:-.055em;font-size:19px;font-weight:650;line-height:1.1;padding:0 8px;margin-bottom:30px}
+
+.qba .qba-brand small {font-weight:500;display:block;letter-spacing:.02em;margin-top:3px;color:#d2dadf}
+.qba .qba-rail nav {display:grid;gap:4px}
+.qba .qba-rail a {display:flex;gap:12px;align-items:center;white-space:nowrap;color:#dfe5ea;font-weight:500;border-left:3px solid transparent;padding:12px 9px;border-radius:5px}
+.qba .qba-rail a:hover {text-decoration:none;background:#34454f}
+.qba .qba-rail a[aria-current] {border-left-color:#51c779;color:white;background:#40545e}
+.qba .qba-rail svg {width:18px;height:18px}
+.qba .qba-top {background:white;border-bottom:1px solid var(--qba-border);padding:16px 3%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;justify-content:space-between}
+.qba .qba-top small,.qba .qba-muted {color:var(--qba-muted)}
+.qba .qba-page {padding:26px 3% 50px;max-width:1520px;margin:auto}
+.qba .qba-heading {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.qba .qba-card {background:#fff;border:1px solid var(--qba-border);border-radius:10px;overflow:hidden;margin-top:16px}
+.qba .qba-toolbar {display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:17px 20px}
+.qba label {display:grid;gap:4px;color:#374953;font-size:12px;font-weight:600;min-width:0}
+.qba .qba-grow {flex:1;min-width:min(210px,100%)}
+.qba :is(input,select,textarea) {font-size:14px;font-weight:400;font-family:inherit;line-height:1.4;min-width:0;max-width:100%;padding:8px 10px;border:1px solid #abb6bc;border-radius:5px;background:#fff;color:#192731;height:39px}
+.qba input[type=checkbox] {accent-color:var(--qba-accent);cursor:pointer;width:17px;height:17px;vertical-align:middle;margin:0}
+.qba textarea {height:auto;resize:vertical}
+.qba .qba-scroll {max-width:100%;overflow:auto}
+.qba table {width:100%;text-align:left;border-collapse:collapse;font-size:13px}
+.qba :is(th,td) {padding:12px 15px;border-bottom:1px solid #e1e6e9;white-space:nowrap;text-align:left}
+.qba th {font-weight:600;color:#405058;background:#f0f3f5;border-top:1px solid var(--qba-border)}
+.qba tbody tr:hover {background:#f0f8f4}
+.qba .qba-number {text-align:right}
+.qba .qba-wrap {white-space:normal;min-width:150px;overflow-wrap:anywhere}
+.qba tr:last-child td {border-bottom:none}
+.qba tfoot td {font-weight:650;border-top:1px solid var(--qba-border);background:#f9fbfa}
+.qba .qba-empty {text-align:center;padding:42px 14px;color:var(--qba-muted)}
+.qba .qba-summary {display:flex;gap:16px 40px;flex-wrap:wrap;align-items:center;padding:17px 20px;border-bottom:1px solid var(--qba-border);font-size:13px;color:var(--qba-muted)}
+.qba .qba-summary strong {display:block;font-size:21px;font-weight:600;letter-spacing:-.03em;color:#202d37}
+.qba .qba-badge {font-weight:600;font-size:12px;color:#4e5967;background:#eef2f7;border-radius:5px;padding:4px 8px}
+.qba .qba-good {background:#e6f5eb;color:#166b38}
+.qba .qba-warn {background:#fff0df;color:#864818}
+.qba .qba-alert {border-radius:7px;padding:12px 15px;background:#fff3ed;color:#a62a1b}
+.qba .qba-notice {padding:12px 16px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;overflow-wrap:anywhere}
+.qba dialog {width:min(660px,95vw);padding:25px;max-height:calc(100dvh - 32px);border:none;border-radius:14px;box-shadow:0 18px 70px #112a3c3b;color:inherit;overflow-wrap:anywhere}
+.qba dialog::backdrop {background:#12232f73}
+.qba dialog :is(header,footer) {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.qba dialog header {margin-bottom:20px}
+.qba dialog footer {margin-top:22px}
+.qba .qba-close {font-size:24px;background:transparent;border:0;line-height:1;padding:3px}
+.qba .qba-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.qba .qba-wide {grid-column:1/-1}
+.qba .qba-details {display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2fr);gap:12px 14px;margin:18px 0}
+.qba dt {color:var(--qba-muted)}
+.qba dd {margin:0}
+.qba dialog h3 {margin:20px 0 8px}
+@media(max-width:960px) {
+  .qba {grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .qba .qba-rail {padding:12px}
+  .qba .qba-brand {margin-bottom:10px;font-size:16px}
+
+  .qba .qba-rail nav {display:flex;overflow-x:auto}
+  .qba .qba-rail a {padding:8px 12px;gap:7px}
+}
+@media(max-width:540px) {
+  .qba .qba-page {padding:15px 12px 40px}
+  .qba .qba-toolbar,.qba .qba-summary {padding:13px;gap:9px 14px}
+  .qba .qba-summary strong {font-size:18px}
+  .qba .qba-fields {grid-template-columns:minmax(0,1fr)}
+  .qba dialog {padding:16px}
+  .qba :is(th,td) {padding:10px}
+}
+.qba .qba-source {display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;font-size:13px;overflow-wrap:anywhere}
+.qba .qba-row {display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(90px,120px) 24px;gap:9px;align-items:end;margin:11px 0}
+.qba .qba-row button {margin-bottom:6px}
+.qba .qba-report {text-align:center;padding:18px 8px 24px}
+.qba .qba-report small {color:var(--qba-muted)}
+.qba tbody+tbody {border-top:1px solid var(--qba-border)}
+@media(max-width:540px) {
+  .qba .qba-row {grid-template-columns:70px minmax(0,1fr) 30px}
+  .qba .qba-row label:first-child {grid-column:1/-1}
+}

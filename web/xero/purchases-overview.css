@@ -1,0 +1,80 @@
+.xpo {
+  min-height:calc(100dvh - var(--xnh-height));background:#fff;color:#333;
+  font:12px/1.4 "Helvetica Neue",Arial,sans-serif;
+}
+.xpo-wrap {width:min(940px,calc(100% - 32px));margin:auto}
+.xr .xpo main {padding:20px 1px 180px}
+.xpo-banner {padding-top:23px;background:linear-gradient(#fff,#f1f1f1 64px);border-bottom:2px solid #d2d2d2}
+.xr .xpo-banner h1 {font-size:24px;line-height:31px;border-bottom:1px solid #ccc;padding-bottom:10px}
+.xr .xpo :is(a,button,summary) {color:#3f7b9f}
+.xpo-tools,.xpo-split,.xpo-title,.xpo-search {display:flex;align-items:center}
+.xpo-tools {padding-bottom:17px;border-bottom:1px solid #e4e4e4;gap:10px}
+.xpo-tools>button {margin-left:auto}
+.xr .xpo .xpo-action,.xr .xpo-split summary {
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;height:29px;
+  border:1px solid #c3c4c6;border-radius:3px;background:linear-gradient(white,#e8eaec);font-weight:700;
+}
+.xr .xpo .xpo-action:hover,.xr .xpo-split summary:hover {text-decoration:none;background:#e5f5ff}
+.xpo-action svg {width:13px;height:13px}
+.xr .xpo-split .xpo-action {border-radius:3px 0 0 3px}
+.xr .xpo-split summary {border-left:0;border-radius:0 3px 3px 0;padding-inline:8px}
+.xpo-search {gap:10px;align-items:flex-end;padding:14px;background:#f4f5f6;flex-wrap:wrap}
+.xpo-search label {display:grid;gap:4px}
+.xr .xpo-search input,.xr .xpo-search select {padding:5px;height:29px;font-size:13px}
+.xpo-search button {height:29px}
+.xpo-title {gap:12px;margin:34px 0 14px;flex-wrap:wrap}
+.xr .xpo-title h2 {font-size:18px;line-height:24px}
+.xr .xpo-title a {font-weight:400;line-height:12px}
+.xpo-title a+a {border-left:1px solid #ccc;margin-left:-6px;padding-left:6px}
+.xpo-metrics {
+  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid #d3d5d7;border-radius:5px;
+  background:linear-gradient(#fff,#f4f5f7);box-shadow:0 1px 3px #0001;overflow:hidden;
+}
+.xr .xpo-metrics a {
+  min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85px;
+  text-align:center;border-left:1px solid #ddd;
+}
+.xr .xpo-metrics a:first-child {border-left:0}
+.xr .xpo-metrics a:hover {background:#eaf6ff;text-decoration:none}
+.xr .xpo-metrics .xpo-late {color:#b02b2b}
+.xr .xpo-metrics .xpo-empty,.xpo-metrics span {color:#8d8d8d}
+.xpo-metrics span {font-weight:400;line-height:22px}
+.xpo-metrics strong {font-size:24px;line-height:31px}
+.xpo-chart {margin-top:18px;color:#747d85}
+.xpo-chart header {display:flex;align-items:center;gap:5px;padding:0 9px 7px;border-bottom:1px solid #ddd}
+.xpo-chart header b {margin-right:auto}
+.xpo-chart header span:before {content:'';display:inline-block;margin-right:4px;width:8px;height:8px;border-radius:50%;background:#5aacda}
+.xpo-chart header span:last-child:before {background:#91c852}
+.xpo-plot {
+  display:grid;grid-template-columns:repeat(12,1fr);height:124px;position:relative;
+  padding-left:42px;background:repeating-linear-gradient(to top,#ebebeb 0 1px,transparent 1px 20%);
+}
+.xpo-plot>span {position:absolute;left:0}
+.xr .xpo-plot button {
+  position:relative;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;
+  height:100%;color:#777;font-weight:400;opacity:1;cursor:default;
+}
+.xr .xpo-plot button:not(:disabled) {cursor:pointer}
+.xpo-plot button span {position:absolute;top:calc(100% + 6px)}
+.xpo-plot i {display:block;width:80%;background:#5aacda}
+.xpo-plot i+i {background:#91c852}
+.xpo-plot button:hover i {filter:brightness(.9)}
+.xpo-slider {position:relative;height:38px;margin-top:30px;display:grid;place-items:center;border:1px solid #ddd;background:repeating-linear-gradient(#fff 0 10px,#f3f5f7 10px 12px)}
+.xpo-slider span {border:1px solid #ddd;background:white;padding:2px 4px}
+.xr .xpo-slider input {position:absolute;inset:0;width:100%;margin:0;padding:0;border:none;appearance:none;background:transparent;cursor:ew-resize}
+.xpo-slider input::-webkit-slider-thumb {appearance:none;width:19.67%;height:36px;border:1px solid #9acddb;background:#b6e8fa40;box-shadow:inset 22px 0 #91deff6b,inset -22px 0 #91deff6b}
+.xpo-order-tools {margin-bottom:20px}
+.xpo .xr-table {margin-top:0}
+.xpo .xr-table :is(td,th):last-child {text-align:right}
+@media(max-width:740px){
+  .xpo-metrics {grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}
+  .xr .xpo-metrics a {min-height:74px;box-shadow:inset 0 -1px #ddd}
+  .xpo-metrics strong {font-size:20px}
+  .xr .xpo main {padding-bottom:48px}
+}
+@media(max-width:490px){
+  .xpo-title {gap:9px}
+  .xpo-chart {font-size:11px}
+  .xpo-plot {padding-left:35px}
+  .xpo-plot button span {font-size:10px}
+}

@@ -1,0 +1,9 @@
+.statement-files {display:flex;align-items:center;gap:24px}
+.statement-files label {display:grid;flex:1;gap:7px;min-width:0;font-weight:550}
+.statement-files :is(input,select) {width:100%;font-weight:400;height:41px}
+.statement-files b {font-weight:400;color:var(--quiet);margin-top:24px}
+.statement-files + [role=alert] {color:#a82816;margin-top:12px}
+@media (max-width:720px) {
+  .statement-files {display:grid;gap:8px}
+  .statement-files b {margin:0}
+}

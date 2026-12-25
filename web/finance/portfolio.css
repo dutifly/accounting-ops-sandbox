@@ -1,0 +1,10 @@
+.fin-bank .cb-nav {display:flex;gap:24px;flex-wrap:wrap;padding-top:12px;border-bottom:1px solid var(--line)}
+.fin-bank .cb-nav a,.cb-portfolio a {font-weight:600;color:#155d9a;text-decoration:none}
+.fin-bank .cb-nav a {padding:6px 0 12px;border-bottom:3px solid transparent}
+.fin-bank .cb-nav a[aria-current] {color:#082f5d;border-color:#127baf}
+.fin-bank .cb-nav a:hover,.cb-portfolio a:hover {text-decoration:underline}
+.cb-portfolio .cb-heading {margin-bottom:20px}
+.cb-portfolio .cb-heading :last-child {margin-left:auto}
+.cb-portfolio small {display:block;color:#5e7386;margin-top:5px;font-size:12px}
+.cb-portfolio .cb-docs {display:flex;align-items:center;gap:16px}
+.cb-portfolio .cb-docs .fin-btn {font-size:12px;padding:7px 10px}

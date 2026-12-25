@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="night" cx=".76" cy=".34" r=".78">
+      <stop stop-color="#1b72e2"/><stop offset=".42" stop-color="#0b3d91"/><stop offset="1" stop-color="#041634"/>
+    </radialGradient>
+    <linearGradient id="fold" x2=".25" y2=".92">
+      <stop stop-color="#cadfff"/><stop offset=".035" stop-color="#76dfff"/><stop offset=".22" stop-color="#299dff"/><stop offset=".51" stop-color="#184ced"/><stop offset=".83" stop-color="#0a2c91"/><stop offset="1" stop-color="#0b1557"/>
+    </linearGradient>
+    <linearGradient id="tide" x2=".83" y2=".47">
+      <stop stop-color="#112d61"/><stop offset=".34" stop-color="#112888"/><stop offset=".61" stop-color="#414eea"/><stop offset=".86" stop-color="#669aff"/><stop offset="1" stop-color="#93f1ff"/>
+    </linearGradient>
+    <linearGradient id="mist" x1=".06" y1=".9" x2=".86" y2=".02">
+      <stop stop-color="#06132f"/><stop offset=".48" stop-color="#0c2a80"/><stop offset=".71" stop-color="#0c54f0"/><stop offset=".92" stop-color="#3097fc"/><stop offset="1" stop-color="#9ef7ff"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".88" y2=".23">
+      <stop stop-color="#254490"/><stop offset=".35" stop-color="#2780ec"/><stop offset=".82" stop-color="#8ae6ff"/><stop offset="1" stop-color="#edfbff"/>
+    </linearGradient>
+    <linearGradient id="shade"><stop stop-color="#030e25" stop-opacity=".81"/><stop offset=".59" stop-color="#011c45" stop-opacity="0"/></linearGradient>
+    <path id="curl" d="M-310 1230C640 1150 464 583 991 383S1536 335 1811 -395L2160 1340H-310Z"/>
+    <path id="wave" d="M310 1230Q670 1152 840 886C1085 502 1415 1047 2130 165L2310 1450H300Z"/>
+  </defs>
+  <path fill="url(#night)" d="M0 0H1920V1200H0Z"/>
+  <g fill="url(#fold)" stroke="url(#edge)" stroke-width="2">
+    <use href="#curl" opacity=".22" transform="translate(-193 -115)"/>
+    <use href="#curl" opacity=".35" transform="translate(-96 -51)"/>
+    <use href="#curl" opacity=".62"/>
+    <use href="#curl" transform="translate(115 71)"/>
+    <use href="#curl" transform="translate(220 143)"/>
+  </g>
+  <path d="M410 1250C1185 1144 838 574 1397 571S1724 682 2067 3V1320H410Z" fill="url(#tide)"/>
+  <g stroke="url(#edge)" stroke-width="2" fill="url(#mist)">
+    <use href="#wave" transform="translate(-48 -123)" opacity=".68"/>
+    <use href="#wave"/>
+    <use href="#wave" transform="translate(164 135)"/>
+    <use href="#wave" transform="translate(365 256)"/>
+  </g>
+  <path fill="url(#shade)" d="M0 0H1920V1200H0Z"/>
+</svg>

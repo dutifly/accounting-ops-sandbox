@@ -1,0 +1,212 @@
+/* Adapted from Martin-R-D/WebOS. See NOTICE.txt. */
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid rgba(0, 15, 32, .38);
+  border-radius: 9px;
+  box-shadow: 0 8px 22px #031e4e40;
+  outline: none;
+  animation: window-open 0.16s ease;
+}
+
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.window--focused {
+  box-shadow:
+    0 16px 58px rgba(1, 13, 40, 0.31),
+    0 4px 12px rgba(0, 0, 0, 0.12);
+  border-color: rgba(17, 82, 148, 0.7);
+}
+
+.window--compact {
+  inset: 0;
+}
+.window--compact,
+.window--maximized {
+  border-radius: 0;
+  border: none;
+}
+
+.window__titlebar {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 0 12px;
+  background: #f1f4f8;
+  user-select: none;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  color: #536076;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.window--focused .window__titlebar {
+  color: #132438;
+  background: #e5eef9;
+}
+.window__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.window__title-left svg {
+  flex: none;
+}
+.window__title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.window__controls {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.window__btn {
+  width: 44px;
+  height: 100%;
+  color: inherit;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.window__btn:hover {
+  background: #0001;
+}
+
+.window__btn--close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.window__body {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  background: #fff;
+}
+
+.window__resize {
+  position: absolute;
+  z-index: 5;
+}
+
+.window__resize--n {
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.window__resize--s {
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+}
+
+.window__resize--e {
+  right: -4px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.window__resize--w {
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.window__resize--ne {
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.window__resize--nw {
+  top: -4px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.window__resize--se {
+  bottom: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.window__resize--sw {
+  bottom: -4px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+body.dragging .window__body,
+body.is-resizing .window__body {
+  pointer-events: none;
+}
+body.dragging,
+body.is-resizing {
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    animation: none;
+  }
+}
+
+.window[hidden] {
+  display: none;
+}
+.window__body {
+  min-width: 0;
+  min-height: 0;
+}
+.window__titlebar,
+.window__resize {
+  touch-action: none;
+}
